@@ -1,0 +1,14 @@
+{
+  "name": "kenomic-testnet-auto",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Automated EVM-wallet-only Kenomic testnet & points farmer",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "viem": "^2.23.0"
+  }
+}

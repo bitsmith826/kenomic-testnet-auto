@@ -1,0 +1,4 @@
+# Put one EVM private key per line (Wallet #1 will be used as the referrer for Wallet #2, #3, ...)
+0xYOUR_WALLET_1_PRIVATE_KEY
+0xYOUR_WALLET_2_PRIVATE_KEY
+0xYOUR_WALLET_3_PRIVATE_KEY

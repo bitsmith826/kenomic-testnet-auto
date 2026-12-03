@@ -1,0 +1,1632 @@
+{
+  "orchestrator": [
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "acceptance",
+          "internalType": "struct ILaunchOrchestrator.BeneficiaryAcceptance",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "policyVersion",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "creator",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "creatorNonce",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "predictedToken",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "beneficiary",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "coveredRowsHash",
+              "internalType": "bytes32",
+              "type": "bytes32"
+            },
+            {
+              "name": "deadline",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "acceptanceNonce",
+              "internalType": "uint256",
+              "type": "uint256"
+            }
+          ]
+        }
+      ],
+      "name": "acceptBeneficiaryAllocation",
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "beneficiary",
+          "internalType": "address",
+          "type": "address"
+        },
+        {
+          "name": "acceptanceNonce",
+          "internalType": "uint256",
+          "type": "uint256"
+        }
+      ],
+      "name": "beneficiaryAcceptanceStatus",
+      "outputs": [
+        {
+          "name": "status",
+          "internalType": "enum ILaunchOrchestrator.BeneficiaryAcceptanceStatus",
+          "type": "uint8"
+        },
+        {
+          "name": "commitment",
+          "internalType": "bytes32",
+          "type": "bytes32"
+        },
+        {
+          "name": "deadline",
+          "internalType": "uint256",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "params",
+          "internalType": "struct ILaunchOrchestrator.LaunchOrchestratorParams",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "name",
+              "internalType": "string",
+              "type": "string"
+            },
+            {
+              "name": "symbol",
+              "internalType": "string",
+              "type": "string"
+            },
+            {
+              "name": "maxSupply",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "baseAsset",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "creatorFeeRecipient",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "creatorFeeBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "v4CreatorFeeEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "allocations",
+              "internalType": "struct ILaunchOrchestrator.Allocation[]",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "name",
+                  "internalType": "string",
+                  "type": "string"
+                },
+                {
+                  "name": "category",
+                  "internalType": "enum ILaunchOrchestrator.AllocationCategory",
+                  "type": "uint8"
+                },
+                {
+                  "name": "beneficiary",
+                  "internalType": "address",
+                  "type": "address"
+                },
+                {
+                  "name": "percentage",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "lockMonths",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "vestingMonths",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "tgeBps",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "disposition",
+                  "internalType": "enum ILaunchOrchestrator.AllocationDisposition",
+                  "type": "uint8"
+                }
+              ]
+            },
+            {
+              "name": "beneficiaryAcceptances",
+              "internalType": "struct ILaunchOrchestrator.BeneficiaryAcceptanceRequirement[]",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "beneficiary",
+                  "internalType": "address",
+                  "type": "address"
+                },
+                {
+                  "name": "deadline",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "acceptanceNonce",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                }
+              ]
+            },
+            {
+              "name": "presaleEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "presaleDuration",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "presaleTickCount",
+              "internalType": "uint8",
+              "type": "uint8"
+            },
+            {
+              "name": "presalePriceMin",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "presalePriceMax",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "presaleLockupMax",
+              "internalType": "uint8",
+              "type": "uint8"
+            },
+            {
+              "name": "presaleVestingMax",
+              "internalType": "uint8",
+              "type": "uint8"
+            },
+            {
+              "name": "initialBondingPrice",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "bondingCurveTradingAmount",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "virtualReserveBase",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "protocolReserveEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "reserveLifetimeFundingCap",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "buybackReserveWeightBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "burnReserveWeightBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "buybackEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "buybackMechanism",
+              "internalType": "enum IBuybackBurnEngine.Mechanism",
+              "type": "uint8"
+            },
+            {
+              "name": "buybackTrigger",
+              "internalType": "enum IBuybackBurnEngine.SpendTrigger",
+              "type": "uint8"
+            },
+            {
+              "name": "buybackAmount",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "buybackBurnBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "buybackRemainderDest",
+              "internalType": "enum IBuybackBurnEngine.RemainderDestination",
+              "type": "uint8"
+            },
+            {
+              "name": "buybackAllowPartialFill",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "burnEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "burnMechanism",
+              "internalType": "enum IBuybackBurnEngine.Mechanism",
+              "type": "uint8"
+            },
+            {
+              "name": "burnTrigger",
+              "internalType": "enum IBuybackBurnEngine.SpendTrigger",
+              "type": "uint8"
+            },
+            {
+              "name": "burnAmount",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "burnCap",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "burnCapFloorBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "burnAllowPartialFill",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "chainlinkKeeperEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "swapMaxSlippageBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "firstWindowDeviationBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "subsequentDeviationBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "incentivesEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "incentivesMechanism",
+              "internalType": "enum IIncentivesController.IncentivesMechanism",
+              "type": "uint8"
+            },
+            {
+              "name": "incentivesAnnualBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "incentivesTgeBps",
+              "internalType": "uint16",
+              "type": "uint16"
+            },
+            {
+              "name": "incentivesLockMonths",
+              "internalType": "uint8",
+              "type": "uint8"
+            },
+            {
+              "name": "incentivesVestingMonths",
+              "internalType": "uint8",
+              "type": "uint8"
+            },
+            {
+              "name": "incentivesRewardAllocationName",
+              "internalType": "string",
+              "type": "string"
+            },
+            {
+              "name": "rewardsClaimWindowSeconds",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "stakingEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "stakingParams",
+              "internalType": "struct IStakingVault.StakingParams",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "minStakeDuration",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "maxStakeDuration",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "unbondingPeriod",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "earlyExitPenaltyBps",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "maxStakedSupplyBps",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "maxStakePerUser",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "votingPower",
+                  "internalType": "bool",
+                  "type": "bool"
+                },
+                {
+                  "name": "votingLock",
+                  "internalType": "bool",
+                  "type": "bool"
+                },
+                {
+                  "name": "minStakeAmount",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "maxSupply",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "rewardAllocationName",
+                  "internalType": "string",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "name": "airdropEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "ownershipModel",
+              "internalType": "enum IOwnershipController.OwnershipModel",
+              "type": "uint8"
+            },
+            {
+              "name": "multisigAddress",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "multisigSigners",
+              "internalType": "address[]",
+              "type": "address[]"
+            },
+            {
+              "name": "multisigThreshold",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "timelockParams",
+              "internalType": "struct ILaunchOrchestrator.TimelockParams",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "minDelay",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "proposers",
+                  "internalType": "address[]",
+                  "type": "address[]"
+                },
+                {
+                  "name": "executors",
+                  "internalType": "address[]",
+                  "type": "address[]"
+                },
+                {
+                  "name": "admin",
+                  "internalType": "address",
+                  "type": "address"
+                }
+              ]
+            },
+            {
+              "name": "governanceEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "governanceParams",
+              "internalType": "struct IGovernanceCore.GovernanceParams",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "proposalMode",
+                  "internalType": "enum IGovernanceCore.ProposalMode",
+                  "type": "uint8"
+                },
+                {
+                  "name": "proposalThreshold",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "votingEligibility",
+                  "internalType": "enum IGovernanceCore.VotingEligibility",
+                  "type": "uint8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "creator",
+          "internalType": "address",
+          "type": "address"
+        },
+        {
+          "name": "beneficiary",
+          "internalType": "address",
+          "type": "address"
+        }
+      ],
+      "name": "buildBeneficiaryAcceptance",
+      "outputs": [
+        {
+          "name": "acceptance",
+          "internalType": "struct ILaunchOrchestrator.BeneficiaryAcceptance",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "policyVersion",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "creator",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "creatorNonce",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "predictedToken",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "beneficiary",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "coveredRowsHash",
+              "internalType": "bytes32",
+              "type": "bytes32"
+            },
+            {
+              "name": "deadline",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "acceptanceNonce",
+              "internalType": "uint256",
+              "type": "uint256"
+            }
+          ]
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "params",
+          "internalType": "struct ILaunchOrchestrator.LaunchOrchestratorParams",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "name",
+              "internalType": "string",
+              "type": "string"
+            },
+            {
+              "name": "symbol",
+              "internalType": "string",
+              "type": "string"
+            },
+            {
+              "name": "maxSupply",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "baseAsset",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "creatorFeeRecipient",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "creatorFeeBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "v4CreatorFeeEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "allocations",
+              "internalType": "struct ILaunchOrchestrator.Allocation[]",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "name",
+                  "internalType": "string",
+                  "type": "string"
+                },
+                {
+                  "name": "category",
+                  "internalType": "enum ILaunchOrchestrator.AllocationCategory",
+                  "type": "uint8"
+                },
+                {
+                  "name": "beneficiary",
+                  "internalType": "address",
+                  "type": "address"
+                },
+                {
+                  "name": "percentage",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "lockMonths",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "vestingMonths",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "tgeBps",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "disposition",
+                  "internalType": "enum ILaunchOrchestrator.AllocationDisposition",
+                  "type": "uint8"
+                }
+              ]
+            },
+            {
+              "name": "beneficiaryAcceptances",
+              "internalType": "struct ILaunchOrchestrator.BeneficiaryAcceptanceRequirement[]",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "beneficiary",
+                  "internalType": "address",
+                  "type": "address"
+                },
+                {
+                  "name": "deadline",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "acceptanceNonce",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                }
+              ]
+            },
+            {
+              "name": "presaleEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "presaleDuration",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "presaleTickCount",
+              "internalType": "uint8",
+              "type": "uint8"
+            },
+            {
+              "name": "presalePriceMin",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "presalePriceMax",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "presaleLockupMax",
+              "internalType": "uint8",
+              "type": "uint8"
+            },
+            {
+              "name": "presaleVestingMax",
+              "internalType": "uint8",
+              "type": "uint8"
+            },
+            {
+              "name": "initialBondingPrice",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "bondingCurveTradingAmount",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "virtualReserveBase",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "protocolReserveEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "reserveLifetimeFundingCap",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "buybackReserveWeightBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "burnReserveWeightBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "buybackEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "buybackMechanism",
+              "internalType": "enum IBuybackBurnEngine.Mechanism",
+              "type": "uint8"
+            },
+            {
+              "name": "buybackTrigger",
+              "internalType": "enum IBuybackBurnEngine.SpendTrigger",
+              "type": "uint8"
+            },
+            {
+              "name": "buybackAmount",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "buybackBurnBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "buybackRemainderDest",
+              "internalType": "enum IBuybackBurnEngine.RemainderDestination",
+              "type": "uint8"
+            },
+            {
+              "name": "buybackAllowPartialFill",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "burnEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "burnMechanism",
+              "internalType": "enum IBuybackBurnEngine.Mechanism",
+              "type": "uint8"
+            },
+            {
+              "name": "burnTrigger",
+              "internalType": "enum IBuybackBurnEngine.SpendTrigger",
+              "type": "uint8"
+            },
+            {
+              "name": "burnAmount",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "burnCap",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "burnCapFloorBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "burnAllowPartialFill",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "chainlinkKeeperEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "swapMaxSlippageBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "firstWindowDeviationBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "subsequentDeviationBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "incentivesEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "incentivesMechanism",
+              "internalType": "enum IIncentivesController.IncentivesMechanism",
+              "type": "uint8"
+            },
+            {
+              "name": "incentivesAnnualBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "incentivesTgeBps",
+              "internalType": "uint16",
+              "type": "uint16"
+            },
+            {
+              "name": "incentivesLockMonths",
+              "internalType": "uint8",
+              "type": "uint8"
+            },
+            {
+              "name": "incentivesVestingMonths",
+              "internalType": "uint8",
+              "type": "uint8"
+            },
+            {
+              "name": "incentivesRewardAllocationName",
+              "internalType": "string",
+              "type": "string"
+            },
+            {
+              "name": "rewardsClaimWindowSeconds",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "stakingEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "stakingParams",
+              "internalType": "struct IStakingVault.StakingParams",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "minStakeDuration",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "maxStakeDuration",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "unbondingPeriod",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "earlyExitPenaltyBps",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "maxStakedSupplyBps",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "maxStakePerUser",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "votingPower",
+                  "internalType": "bool",
+                  "type": "bool"
+                },
+                {
+                  "name": "votingLock",
+                  "internalType": "bool",
+                  "type": "bool"
+                },
+                {
+                  "name": "minStakeAmount",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "maxSupply",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "rewardAllocationName",
+                  "internalType": "string",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "name": "airdropEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "ownershipModel",
+              "internalType": "enum IOwnershipController.OwnershipModel",
+              "type": "uint8"
+            },
+            {
+              "name": "multisigAddress",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "multisigSigners",
+              "internalType": "address[]",
+              "type": "address[]"
+            },
+            {
+              "name": "multisigThreshold",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "timelockParams",
+              "internalType": "struct ILaunchOrchestrator.TimelockParams",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "minDelay",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "proposers",
+                  "internalType": "address[]",
+                  "type": "address[]"
+                },
+                {
+                  "name": "executors",
+                  "internalType": "address[]",
+                  "type": "address[]"
+                },
+                {
+                  "name": "admin",
+                  "internalType": "address",
+                  "type": "address"
+                }
+              ]
+            },
+            {
+              "name": "governanceEnabled",
+              "internalType": "bool",
+              "type": "bool"
+            },
+            {
+              "name": "governanceParams",
+              "internalType": "struct IGovernanceCore.GovernanceParams",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "proposalMode",
+                  "internalType": "enum IGovernanceCore.ProposalMode",
+                  "type": "uint8"
+                },
+                {
+                  "name": "proposalThreshold",
+                  "internalType": "uint256",
+                  "type": "uint256"
+                },
+                {
+                  "name": "votingEligibility",
+                  "internalType": "enum IGovernanceCore.VotingEligibility",
+                  "type": "uint8"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "name": "deploy",
+      "outputs": [
+        {
+          "name": "manifest",
+          "internalType": "struct ILaunchOrchestrator.LaunchManifest",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "token",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "bondingCurve",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "priceOracle",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "ownershipController",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "protocolReserve",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "buybackEngine",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "burnEngine",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "stakingVault",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "incentivesController",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "rewardsDistributor",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "presale",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "vestingVaults",
+              "internalType": "address[]",
+              "type": "address[]"
+            },
+            {
+              "name": "airdropVault",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "timelockController",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "governanceCore",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "executionRegistry",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "creator",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "deployedAt",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "paramsHash",
+              "internalType": "bytes32",
+              "type": "bytes32"
+            },
+            {
+              "name": "state",
+              "internalType": "enum ILaunchOrchestrator.LaunchState",
+              "type": "uint8"
+            }
+          ]
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token",
+          "internalType": "address",
+          "type": "address"
+        }
+      ],
+      "name": "finalize",
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token",
+          "internalType": "address",
+          "type": "address"
+        }
+      ],
+      "name": "getLaunchState",
+      "outputs": [
+        {
+          "name": "",
+          "internalType": "enum ILaunchOrchestrator.LaunchState",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token",
+          "internalType": "address",
+          "type": "address"
+        }
+      ],
+      "name": "initBondingDirect",
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token",
+          "internalType": "address",
+          "type": "address"
+        }
+      ],
+      "name": "isLaunched",
+      "outputs": [
+        {
+          "name": "ok",
+          "internalType": "bool",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token",
+          "internalType": "address",
+          "type": "address"
+        }
+      ],
+      "name": "startPresale",
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    }
+  ],
+  "bondingCurve": [
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token",
+          "internalType": "address",
+          "type": "address"
+        }
+      ],
+      "name": "baseAsset",
+      "outputs": [
+        {
+          "name": "",
+          "internalType": "address",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token",
+          "internalType": "address",
+          "type": "address"
+        },
+        {
+          "name": "amountIn",
+          "internalType": "uint256",
+          "type": "uint256"
+        },
+        {
+          "name": "minAmountOut",
+          "internalType": "uint256",
+          "type": "uint256"
+        },
+        {
+          "name": "recipient",
+          "internalType": "address",
+          "type": "address"
+        }
+      ],
+      "name": "buy",
+      "outputs": [
+        {
+          "name": "amountOut",
+          "internalType": "uint256",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token",
+          "internalType": "address",
+          "type": "address"
+        }
+      ],
+      "name": "getState",
+      "outputs": [
+        {
+          "name": "",
+          "internalType": "struct IBondingCurve.BondingCurveStateView",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "baseAsset",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "buybackEngine",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "burnEngine",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "creatorFeeRecipient",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "virtualReserveY",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "creatorFeeBps",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "realReserveX",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "realReserveY",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "realReserveStart",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "lifecycle",
+              "internalType": "enum IBondingCurve.LifecycleState",
+              "type": "uint8"
+            },
+            {
+              "name": "uniswapPool",
+              "internalType": "address",
+              "type": "address"
+            },
+            {
+              "name": "graduationTimestamp",
+              "internalType": "uint256",
+              "type": "uint256"
+            },
+            {
+              "name": "finalPrice",
+              "internalType": "uint256",
+              "type": "uint256"
+            }
+          ]
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token",
+          "internalType": "address",
+          "type": "address"
+        }
+      ],
+      "name": "isGraduated",
+      "outputs": [
+        {
+          "name": "",
+          "internalType": "bool",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token",
+          "internalType": "address",
+          "type": "address"
+        }
+      ],
+      "name": "isRegisteredLaunch",
+      "outputs": [
+        {
+          "name": "",
+          "internalType": "bool",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token",
+          "internalType": "address",
+          "type": "address"
+        }
+      ],
+      "name": "marginalPrice",
+      "outputs": [
+        {
+          "name": "price",
+          "internalType": "uint256",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "token",
+          "internalType": "address",
+          "type": "address"
+        },
+        {
+          "name": "amountIn",
+          "internalType": "uint256",
+          "type": "uint256"
+        },
+        {
+          "name": "minAmountOut",
+          "internalType": "uint256",
+          "type": "uint256"
+        },
+        {
+          "name": "recipient",
+          "internalType": "address",
+          "type": "address"
+        }
+      ],
+      "name": "sell",
+      "outputs": [
+        {
+          "name": "amountOut",
+          "internalType": "uint256",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    }
+  ],
+  "mockUsdc": [
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "owner",
+          "internalType": "address",
+          "type": "address"
+        },
+        {
+          "name": "spender",
+          "internalType": "address",
+          "type": "address"
+        }
+      ],
+      "name": "allowance",
+      "outputs": [
+        {
+          "name": "",
+          "internalType": "uint256",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "spender",
+          "internalType": "address",
+          "type": "address"
+        },
+        {
+          "name": "value",
+          "internalType": "uint256",
+          "type": "uint256"
+        }
+      ],
+      "name": "approve",
+      "outputs": [
+        {
+          "name": "",
+          "internalType": "bool",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "account",
+          "internalType": "address",
+          "type": "address"
+        }
+      ],
+      "name": "balanceOf",
+      "outputs": [
+        {
+          "name": "",
+          "internalType": "uint256",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "inputs": [],
+      "name": "decimals",
+      "outputs": [
+        {
+          "name": "",
+          "internalType": "uint8",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "to",
+          "internalType": "address",
+          "type": "address"
+        },
+        {
+          "name": "amount",
+          "internalType": "uint256",
+          "type": "uint256"
+        }
+      ],
+      "name": "mint",
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "inputs": [],
+      "name": "symbol",
+      "outputs": [
+        {
+          "name": "",
+          "internalType": "string",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view"
+    }
+  ],
+  "tokenFactory": [
+    {
+      "type": "function",
+      "inputs": [
+        {
+          "name": "creator",
+          "internalType": "address",
+          "type": "address"
+        }
+      ],
+      "name": "nonceOf",
+      "outputs": [
+        {
+          "name": "",
+          "internalType": "uint256",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    }
+  ]
+}
